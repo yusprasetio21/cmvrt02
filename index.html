@@ -30,6 +30,8 @@
             background: var(--bg-primary);
             color: var(--fg-primary);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         .bg-pattern {
@@ -360,6 +362,97 @@
             background: rgba(13, 148, 136, 0.03);
         }
 
+        /* Elegant Footer */
+        .elegant-footer {
+            margin-top: auto;
+            background: linear-gradient(135deg, #1a2332 0%, #0f172a 100%);
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .elegant-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(13, 148, 136, 0.5), rgba(13, 148, 136, 0.8), rgba(13, 148, 136, 0.5), transparent);
+        }
+        .elegant-footer::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--accent-hover), var(--accent), transparent);
+        }
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: 1px solid rgba(13, 148, 136, 0.3);
+            transition: all 0.3s ease;
+        }
+        .footer-logo:hover {
+            border-color: var(--accent);
+            background: rgba(13, 148, 136, 0.1);
+            transform: translateY(-2px);
+        }
+        .footer-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .footer-text {
+            color: #94a3b8;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        .footer-text strong {
+            background: linear-gradient(135deg, var(--accent), #2dd4bf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        .footer-decoration {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(13,148,136,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .footer-decoration-left {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(13,148,136,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
         @media (max-width: 768px) {
             .data-table {
                 display: none;
@@ -373,6 +466,12 @@
             .modal-content {
                 padding: 20px;
             }
+            .elegant-footer {
+                padding: 20px 16px;
+            }
+            .footer-text {
+                font-size: 11px;
+            }
         }
 
         @media (min-width: 769px) {
@@ -380,6 +479,10 @@
                 display: none;
             }
         }
+        .logo-image {
+    width: 120px;   /* sesuaikan */
+    height: auto;   /* biar proporsional */
+}
     </style>
 </head>
 <body class="bg-pattern">
@@ -390,10 +493,8 @@
             <div class="card overflow-hidden">
                 <div class="bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 p-8 text-center relative overflow-hidden">
                     <div class="relative z-10">
-                        <div class="w-20 h-20 bg-white/20 backdrop-blur rounded-2xl mx-auto mb-4 flex items-center justify-center">
-                            <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                            </svg>
+                        <div class="flex justify-center mb-4">
+                            <img src="logot02.png" alt="Logo RT 02" class="logo-image">
                         </div>
                         <h1 class="text-2xl md:text-3xl font-bold text-white mb-2">RT 002 / RW 015</h1>
                         <p class="text-teal-100 text-sm md:text-base">Pendataan Warga Perumahan Ciapus Mountain View RT 02</p>
@@ -678,6 +779,19 @@
             <div id="detailContent" class="space-y-4"></div>
         </div>
     </div>
+
+    <!-- ELEGANT FOOTER -->
+    <footer class="elegant-footer">
+        <div class="footer-decoration"></div>
+        <div class="footer-decoration-left"></div>
+        <div class="footer-content">
+            <div class="footer-logo inline-flex">
+                <span class="footer-text">
+                    Powered by <strong>YunichTech CMV</strong>
+                </span>
+            </div>
+        </div>
+    </footer>
 
     <div id="toast" class="toast"></div>
 
