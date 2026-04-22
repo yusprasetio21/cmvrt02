@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Form Data Warga RT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f8fafb;
+            --bg-secondary: #ffffff;
+            --fg-primary: #1a2332;
+            --fg-secondary: #546e7a;
+            --fg-muted: #90a4ae;
+            --accent: #0d9488;
+            --accent-hover: #0f766e;
+            --accent-light: #ccfbf1;
+            --border: #e2e8f0;
+            --card-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--fg-primary);
+            min-height: 100vh;
+        }
+
+        .bg-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(13, 148, 136, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(13, 148, 136, 0.03) 0%, transparent 50%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--border);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.25s ease;
+            background: var(--bg-secondary);
+            color: var(--fg-primary);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-light);
+        }
+        .form-input::placeholder {
+            color: var(--fg-muted);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23546e7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 44px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(13, 148, 136, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(13, 148, 136, 0.4);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--fg-primary);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 14px;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-danger:hover {
+            opacity: 0.9;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 12px;
+        }
+        .radio-option {
+            flex: 1;
+            position: relative;
+        }
+        .radio-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .radio-label {
+            display: block;
+            padding: 14px 20px;
+            text-align: center;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-weight: 500;
+        }
+        .radio-option input:checked + .radio-label {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .child-item {
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile-friendly Card View untuk data warga */
+        .warga-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .warga-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-pemilik {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .badge-sewa {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--success);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            z-index: 1100;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+        .toast.error {
+            background: var(--danger);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toggle View Buttons */
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+            background: var(--bg-primary);
+            padding: 4px;
+            border-radius: 12px;
+        }
+        .view-toggle-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+        }
+        .view-toggle-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Desktop Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .data-table th {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .data-table th:first-child { border-top-left-radius: 12px; }
+        .data-table th:last-child { border-top-right-radius: 12px; }
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            vertical-align: top;
+        }
+        .data-table tr:hover td {
+            background: rgba(13, 148, 136, 0.03);
+        }
+
+        @media (max-width: 768px) {
+            .data-table {
+                display: none;
+            }
+            .warga-card {
+                display: block;
+            }
+            .radio-group {
+                flex-direction: column;
+            }
+            .modal-content {
+                padding: 20px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .warga-card {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+
+    <!-- HALAMAN FORM PUBLIC -->
+    <div id="pageForm" class="min-h-screen py-8 px-4">
+        <div class="max-w-2xl mx-auto mb-8 animate-in">
+            <div class="card overflow-hidden">
+                <div class="bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 p-8 text-center relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-white/20 backdrop-blur rounded-2xl mx-auto mb-4 flex items-center justify-center">
+                            <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-white mb-2">RT 002 / RW 003</h1>
+                        <p class="text-teal-100 text-sm md:text-base">Pendataan Warga Perumahan Pesona Kahuripan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto">
+            <div class="card p-6 md:p-8 animate-in delay-1">
+                <form id="wargaForm" onsubmit="handleSubmit(event)">
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-2 text-fg-secondary">Nomor Rumah <span class="text-red-500">*</span></label>
+                        <select id="nomorRumah" class="form-input form-select" required>
+                            <option value="">Pilih Nomor Rumah</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="namaLengkap" class="form-input" placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-2">Nomor WhatsApp <span class="text-red-500">*</span></label>
+                        <input type="tel" id="noWa" class="form-input" placeholder="Contoh: 08123456789" required>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-3">Status Kepemilikan <span class="text-red-500">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="statusPemilik" name="statusKepemilikan" value="pemilik" checked onchange="toggleStatusFields()">
+                                <label for="statusPemilik" class="radio-label">Pemilik</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="statusSewa" name="statusKepemilikan" value="sewa" onchange="toggleStatusFields()">
+                                <label for="statusSewa" class="radio-label">Sewa</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sewaFields" class="hidden space-y-6 mb-6 p-5 rounded-xl bg-amber-50 border-2 border-amber-200">
+                        <div class="flex items-center gap-2 mb-4">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-semibold text-amber-800">Data Pemilik Rumah</span>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-amber-900">Nama Pemilik Rumah</label>
+                            <input type="text" id="namaPemilik" class="form-input" placeholder="Nama pemilik rumah">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-amber-900">No WA Pemilik</label>
+                            <input type="tel" id="waPemilik" class="form-input" placeholder="Nomor WhatsApp pemilik">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-2">Nama Pasangan (Istri / Suami)</label>
+                        <input type="text" id="namaPasangan" class="form-input" placeholder="Kosongkan jika belum menikah">
+                    </div>
+
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <label class="block text-sm font-semibold">Nama Anak</label>
+                            <button type="button" onclick="addChild()" class="btn-secondary text-xs py-2 px-3 flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                Tambah Anak
+                            </button>
+                        </div>
+                        <div id="childrenContainer" class="space-y-3">
+                            <p class="text-sm italic text-gray-400">Belum ada data anak. Klik "Tambah Anak" untuk menambahkan.</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-primary w-full flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                        Kirim Data
+                    </button>
+                </form>
+            </div>
+
+            <div class="text-center mt-6 animate-in delay-2">
+                <button onclick="showLoginModal()" class="text-sm hover:underline text-gray-500">Login Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN ADMIN -->
+    <div id="pageAdmin" class="min-h-screen hidden">
+        <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white py-4 px-6 sticky top-0 z-50 shadow-lg">
+            <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-teal-500 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg">Admin Panel</h1>
+                        <p class="text-xs text-slate-400">Kelola Data Warga & Nomor Rumah</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="showHouseNumberModal()" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                        Atur Rumah
+                    </button>
+                    <button onclick="logout()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="card p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold" id="totalWarga">0</p>
+                            <p class="text-xs text-gray-500">Total Warga</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold" id="totalPemilik">0</p>
+                            <p class="text-xs text-gray-500">Pemilik</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold" id="totalPenyewa">0</p>
+                            <p class="text-xs text-gray-500">Penyewa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold" id="totalRumahTerisi">0</p>
+                            <p class="text-xs text-gray-500">Rumah Terisi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Warga Section -->
+            <div class="card overflow-hidden">
+                <div class="p-5 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <h2 class="font-bold text-lg">Data Warga Terdaftar</h2>
+                    <div class="flex gap-3 flex-wrap">
+                        <input type="text" id="searchInput" class="form-input !py-2 !text-sm" placeholder="Cari nama atau no rumah..." onkeyup="filterTable()">
+                        <button onclick="exportData()" class="btn-secondary whitespace-nowrap flex items-center gap-2 text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            Export
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Desktop Table View -->
+                <div class="overflow-x-auto">
+                    <table class="data-table" id="dataTable">
+                        <thead>
+                            <tr><th>No</th><th>No Rumah</th><th>Nama</th><th>No WA</th><th>Status</th><th>Pasangan</th><th>Anak</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                
+                <!-- Mobile Card View -->
+                <div id="cardContainer" class="p-4 space-y-3"></div>
+                
+                <div id="emptyState" class="hidden p-12 text-center">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <p class="text-gray-500 font-medium">Belum ada data warga</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ATUR NOMOR RUMAH -->
+    <div id="houseNumberModal" class="modal-overlay" onclick="closeHouseNumberModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold">Atur Nomor Rumah</h2>
+                <button onclick="closeHouseNumberModal()" class="p-2 hover:bg-gray-100 rounded-lg">✕</button>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-sm font-semibold mb-2">Pilih Blok</label>
+                <select id="blokSelect" class="form-input mb-4" onchange="loadBlokNumbers()">
+                    <option value="A4">Blok A4</option>
+                    <option value="C1">Blok C1</option>
+                    <option value="C2">Blok C2</option>
+                    <option value="C3">Blok C3</option>
+                    <option value="C4">Blok C4</option>
+                </select>
+                
+                <div class="flex gap-2 mb-4">
+                    <input type="text" id="newNumberInput" class="form-input flex-1" placeholder="Nomor baru (contoh: A4-11)">
+                    <button onclick="addHouseNumber()" class="btn-primary px-4">Tambah</button>
+                </div>
+            </div>
+            
+            <div id="numbersList" class="space-y-2 max-h-96 overflow-y-auto">
+                <!-- List of numbers will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN -->
+    <div id="loginModal" class="modal-overlay" onclick="closeLoginModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-teal-100 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold mb-1">Login Admin</h2>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Username</label>
+                        <input type="text" id="loginUsername" class="form-input" placeholder="Masukkan username" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <input type="password" id="loginPassword" class="form-input" placeholder="Masukkan password" required>
+                    </div>
+                </div>
+                <p id="loginError" class="text-red-500 text-sm mt-3 hidden">Username atau password salah!</p>
+                <button type="submit" class="btn-primary w-full mt-6">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL -->
+    <div id="detailModal" class="modal-overlay" onclick="closeDetailModal()">
+        <div class="modal-content max-w-lg" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold">Detail Data Warga</h2>
+                <button onclick="closeDetailModal()" class="p-2 hover:bg-gray-100 rounded-lg">✕</button>
+            </div>
+            <div id="detailContent" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
