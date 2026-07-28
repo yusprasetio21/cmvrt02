@@ -574,30 +574,102 @@ function exportData() {
         showToast('Tidak ada data untuk di-export', 'error');
         return;
     }
+
+    showToast('Sedang membuat PDF...', 'success');
+
+    // Create a temporary element to hold the report HTML
+    const element = document.createElement('div');
+    element.style.padding = '20px';
+    element.style.background = '#ffffff';
     
-    const headers = ['No', 'No Rumah', 'Nama', 'No WA', 'Status', 'Pasangan', 'Anak', 'Tanggal'];
-    const rows = wargaData.map((item, index) => [
-        index + 1,
-        item.nomor_rumah,
-        item.nama_lengkap,
-        item.no_wa,
-        item.status,
-        item.nama_pasangan || '',
-        (item.anak && item.anak.length > 0) ? item.anak.join('; ') : '',
-        new Date(item.created_at).toLocaleString('id-ID')
-    ]);
-    
-    const csvContent = [headers, ...rows]
-        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-        .join('\n');
-    
-    const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `data_warga_rt02_${new Date().toISOString().split('T')[0]}.csv`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-    showToast('Data berhasil di-export', 'success');
+    // Sort wargaData by house number (nomor_rumah) to keep it organized
+    const sortedData = [...wargaData].sort((a, b) => {
+        return String(a.nomor_rumah).localeCompare(String(b.nomor_rumah), undefined, {numeric: true, sensitivity: 'base'});
+    });
+
+    const cardsHtml = sortedData.map((item, index) => {
+        return `
+            <div style="page-break-inside: avoid; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <!-- Header Card -->
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0d9488; padding-bottom: 10px; margin-bottom: 12px;">
+                    <div>
+                        <span style="font-size: 11px; font-weight: 700; color: #ffffff; background-color: #0d9488; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; margin-right: 6px;">
+                            NO RUMAH: ${escapeHtml(item.nomor_rumah)}
+                        </span>
+                        <span style="font-size: 11px; font-weight: 700; color: ${item.status === 'pemilik' ? '#047857' : '#b45309'}; background-color: ${item.status === 'pemilik' ? '#d1fae5' : '#fef3c7'}; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">
+                            ${item.status === 'pemilik' ? 'PEMILIK' : 'SEWA'}
+                        </span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-size: 12px; font-weight: 600; color: #0f766e;">WA: ${escapeHtml(item.no_wa)}</span>
+                        ${item.status === 'sewa' && item.nama_pemilik ? `
+                            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+                                Pemilik: ${escapeHtml(item.nama_pemilik)} ${item.wa_pemilik ? `(${escapeHtml(item.wa_pemilik)})` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+                
+                <!-- Table of Family Members -->
+                <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                    <thead>
+                        <tr style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                            <th style="padding: 6px 8px; text-align: left; font-weight: 600; color: #475569; width: 8%;">No</th>
+                            <th style="padding: 6px 8px; text-align: left; font-weight: 600; color: #475569; width: 50%;">Nama Lengkap</th>
+                            <th style="padding: 6px 8px; text-align: left; font-weight: 600; color: #475569; width: 42%;">Hubungan Keluarga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 6px 8px; color: #1e293b;">1</td>
+                            <td style="padding: 6px 8px; font-weight: 600; color: #1e293b;">${escapeHtml(item.nama_lengkap)}</td>
+                            <td style="padding: 6px 8px; color: #475569;">Kepala Keluarga</td>
+                        </tr>
+                        ${item.nama_pasangan ? `
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 6px 8px; color: #1e293b;">2</td>
+                            <td style="padding: 6px 8px; color: #1e293b;">${escapeHtml(item.nama_pasangan)}</td>
+                            <td style="padding: 6px 8px; color: #475569;">Istri / Suami</td>
+                        </tr>
+                        ` : ''}
+                        ${item.anak && item.anak.length > 0 ? item.anak.map((namaAnak, idx) => `
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 6px 8px; color: #1e293b;">${idx + (item.nama_pasangan ? 3 : 2)}</td>
+                            <td style="padding: 6px 8px; color: #1e293b;">${escapeHtml(namaAnak)}</td>
+                            <td style="padding: 6px 8px; color: #475569;">Anak Ke-${idx + 1}</td>
+                        </tr>
+                        `).join('') : ''}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }).join('');
+
+    element.innerHTML = `
+        <div style="text-align: center; margin-bottom: 24px; border-bottom: 3px double #0d9488; padding-bottom: 16px; font-family: 'Plus Jakarta Sans', sans-serif;">
+            <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">DATA WARGA RT 002 / RW 015</h2>
+            <p style="font-size: 12px; color: #475569; margin: 4px 0 0 0; font-weight: 500;">Perumahan Ciapus Mountain View RT 02</p>
+            <p style="font-size: 10px; color: #94a3b8; margin: 4px 0 0 0;">Dicetak pada: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })} WIB</p>
+        </div>
+        <div>
+            ${cardsHtml}
+        </div>
+    `;
+
+    const opt = {
+        margin:       10,
+        filename:     `data_warga_rt02_${new Date().toISOString().split('T')[0]}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(element).save().then(() => {
+        showToast('PDF berhasil di-download', 'success');
+    }).catch(err => {
+        console.error('Error generating PDF:', err);
+        showToast('Gagal membuat PDF', 'error');
+    });
 }
 
 // ==========================================
