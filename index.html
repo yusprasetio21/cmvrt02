@@ -480,31 +480,166 @@
             }
         }
         .logo-image {
-    width: 120px;   /* sesuaikan */
-    height: auto;   /* biar proporsional */
-}
+            width: 120px;   /* sesuaikan */
+            height: auto;   /* biar proporsional */
+        }
+        
+        /* Carousel Animations */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        .carousel-slide {
+            opacity: 0;
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.97) translateY(10px);
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            width: 100%;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            position: relative;
+            pointer-events: auto;
+        }
     </style>
 </head>
 <body class="bg-pattern">
 
-    <!-- HALAMAN FORM PUBLIC -->
+    <!-- HEADER NAV PUBLIC -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-3">
+                    <img src="logot02.png" alt="Logo RT 02" class="w-10 h-10 object-contain rounded-lg">
+                    <div>
+                        <span class="text-base font-bold text-gray-800 tracking-tight block">CMV RT 02</span>
+                        <span class="text-[9px] text-gray-400 font-semibold uppercase tracking-wider block -mt-1">Ciapus Mountain View</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links (Centered styled) -->
+                <nav class="hidden md:flex items-center gap-1 bg-gray-100/80 p-1 rounded-full border border-gray-200">
+                    <button id="navBtnBeranda" onclick="switchPublicTab('beranda')" class="px-5 py-2 rounded-full font-bold text-sm transition-all duration-300 bg-teal-600 text-white shadow-sm">
+                        Beranda
+                    </button>
+                    <button id="navBtnForm" onclick="switchPublicTab('form')" class="px-5 py-2 rounded-full font-semibold text-sm transition-all duration-300 text-gray-600 hover:text-gray-900 hover:bg-gray-200/50">
+                        Pendaftaran Warga
+                    </button>
+                    <button id="navBtnIpl" onclick="switchPublicTab('ipl')" class="px-5 py-2 rounded-full font-semibold text-sm transition-all duration-300 text-gray-600 hover:text-gray-900 hover:bg-gray-200/50">
+                        Laporan IPL
+                    </button>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-3">
+                    <button onclick="showLoginModal()" class="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all duration-300">
+                        Login Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE SUB-NAV -->
+    <div class="md:hidden bg-white/90 backdrop-blur-md border-b border-gray-100 sticky top-20 z-40 p-2 flex justify-center gap-2">
+        <button id="mobileNavBtnBeranda" onclick="switchPublicTab('beranda')" class="px-4 py-1.5 rounded-full font-bold text-xs bg-teal-600 text-white shadow-sm transition-all">
+            Beranda
+        </button>
+        <button id="mobileNavBtnForm" onclick="switchPublicTab('form')" class="px-4 py-1.5 rounded-full font-semibold text-xs text-gray-600 hover:text-gray-900 transition-all">
+            Pendaftaran
+        </button>
+        <button id="mobileNavBtnIpl" onclick="switchPublicTab('ipl')" class="px-4 py-1.5 rounded-full font-semibold text-xs text-gray-600 hover:text-gray-900 transition-all">
+            Laporan IPL
+        </button>
+    </div>
+
+    <!-- HALAMAN FORM PUBLIC CONTAINER -->
     <div id="pageForm" class="min-h-screen py-8 px-4">
-        <div class="max-w-2xl mx-auto mb-8 animate-in">
-            <div class="card overflow-hidden">
-                <div class="bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 p-8 text-center relative overflow-hidden">
-                    <div class="relative z-10">
-                        <div class="flex justify-center mb-4">
-                            <img src="logot02.png" alt="Logo RT 02" class="logo-image">
+        <!-- TAB BERANDA -->
+        <div id="publicBeranda" class="max-w-5xl mx-auto space-y-10 animate-in">
+            <!-- Hero Banner -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-teal-600 via-teal-500 to-emerald-500 text-white p-8 md:p-16 shadow-xl min-h-[300px] flex items-center">
+                <div class="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-overlay" style="background-image: url('logot02.png');"></div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="px-3 py-1 rounded-full bg-teal-400/25 border border-teal-300/30 text-teal-100 text-xs font-bold uppercase tracking-wider mb-4 inline-block">PORTAL RT 002 CMV</span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">Kehangatan Warga,<br>Kenyamanan Bersama</h1>
+                    <p class="text-teal-50/90 text-sm md:text-base leading-relaxed">Selamat datang di portal informasi resmi RT 002 / RW 015 Perumahan Ciapus Mountain View. Temukan kegiatan terbaru, pengumuman penting, dan daftarkan data keluarga Anda secara praktis.</p>
+                </div>
+            </div>
+
+            <!-- Carousel Section -->
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl md:text-2xl font-extrabold text-gray-800 flex items-center gap-2">
+                        <span class="w-3 h-6 bg-teal-500 rounded-full"></span>
+                        Info & Kegiatan Terbaru
+                    </h2>
+                    <div class="flex gap-2">
+                        <button onclick="prevSlide()" class="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:border-teal-500 hover:text-teal-600 shadow-sm transition-all duration-300">
+                            &larr;
+                        </button>
+                        <button onclick="nextSlide()" class="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:border-teal-500 hover:text-teal-600 shadow-sm transition-all duration-300">
+                            &rarr;
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Main Carousel Container -->
+                <div class="carousel-container relative bg-white rounded-3xl border border-gray-100 p-6 md:p-8 min-h-[300px] shadow-sm">
+                    <div id="announcementsCarousel" class="relative">
+                        <!-- Loaded dynamically as carousel slides -->
+                        <div class="text-center py-12 text-gray-500">
+                            <div class="loading-spinner !border-teal-500 mb-2 mx-auto"></div>
+                            <p class="text-sm">Memuat kegiatan RT...</p>
                         </div>
-                        <h1 class="text-2xl md:text-3xl font-bold text-white mb-2">RT 002 / RW 015</h1>
-                        <p class="text-teal-100 text-sm md:text-base">Pendataan Warga Perumahan Ciapus Mountain View RT 02</p>
+                    </div>
+                    
+                    <!-- Carousel Indicator Dots -->
+                    <div id="carouselDots" class="flex justify-center gap-2 mt-6"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB LAPORAN IPL -->
+        <div id="publicIpl" class="max-w-7xl mx-auto hidden animate-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="text-left">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-gray-800">Laporan Keuangan & IPL</h2>
+                    <p class="text-sm text-gray-500 mt-1">Transparansi iuran bulanan dan kas RT 002 Ciapus Mountain View</p>
+                </div>
+                <a id="iplOpenBtn" href="#" target="_blank" class="btn-primary !py-2.5 !px-5 !text-xs md:!text-sm flex items-center justify-center gap-2 self-start sm:self-auto hidden">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                    Buka Layar Penuh
+                </a>
+            </div>
+            
+            <div class="card p-3 md:p-4 bg-white overflow-hidden shadow-md">
+                <div id="iplViewerContainer" class="w-full bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden relative h-[500px] md:h-[750px]">
+                    <iframe id="iplIframe" class="w-full h-full border-none" src=""></iframe>
+                    <div id="iplEmptyState" class="absolute inset-0 flex flex-col items-center justify-center bg-gray-50 p-6 text-center hidden">
+                        <svg class="w-16 h-16 text-gray-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4V9m-9 3h3m2 0h3M3 21h18M3 10h18M3 7l9-4 9 4"/>
+                        </svg>
+                        <p class="text-gray-500 font-medium">Laporan IPL belum dikonfigurasi oleh Admin</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="max-w-2xl mx-auto">
-            <div class="card p-6 md:p-8 animate-in delay-1">
+        <!-- TAB FORM PENDAFTARAN -->
+        <div id="publicForm" class="max-w-2xl mx-auto hidden animate-in">
+            <div class="card p-6 md:p-8">
+                <div class="mb-8 text-center">
+                    <h2 class="text-2xl font-extrabold text-gray-800">Pendaftaran Pendataan Warga</h2>
+                    <p class="text-sm text-gray-500 mt-1">Silakan isi formulir di bawah ini untuk pendataan warga RT 002</p>
+                </div>
                 <form id="wargaForm" onsubmit="handleSubmit(event)">
                     <div class="mb-6">
                         <label class="block text-sm font-semibold mb-2 text-fg-secondary">Nomor Rumah <span class="text-red-500">*</span></label>
@@ -583,14 +718,14 @@
                 </form>
             </div>
 
-            <div class="text-center mt-6 animate-in delay-2">
+            <div class="text-center mt-6">
                 <button onclick="showLoginModal()" class="text-sm hover:underline text-gray-500">Login Admin</button>
             </div>
         </div>
     </div>
 
     <!-- HALAMAN ADMIN -->
-    <div id="pageAdmin" class="min-h-screen hidden">
+    <div id="pageAdmin" class="min-h-screen hidden bg-slate-50">
         <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white py-4 px-6 sticky top-0 z-50 shadow-lg">
             <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-3">
                 <div class="flex items-center gap-3">
@@ -601,7 +736,7 @@
                     </div>
                     <div>
                         <h1 class="font-bold text-lg">Admin Panel</h1>
-                        <p class="text-xs text-slate-400">Kelola Data Warga & Nomor Rumah</p>
+                        <p class="text-xs text-slate-400">Kelola Portal Warga RT 02</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
@@ -616,96 +751,245 @@
             </div>
         </header>
 
+        <!-- Admin Tab Navigation -->
+        <div class="bg-white border-b border-gray-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 flex gap-4">
+                <button id="adminTabBtnPengumuman" onclick="switchAdminTab('pengumuman')" class="py-4 px-3 border-b-2 border-teal-500 text-teal-600 font-bold text-sm transition-all flex items-center gap-2">
+                    <span>📢</span> Pengumuman
+                </button>
+                <button id="adminTabBtnWarga" onclick="switchAdminTab('warga')" class="py-4 px-3 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-semibold text-sm transition-all flex items-center gap-2">
+                    <span>👥</span> Data Warga
+                </button>
+                <button id="adminTabBtnSetelan" onclick="switchAdminTab('setelan')" class="py-4 px-3 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-semibold text-sm transition-all flex items-center gap-2">
+                    <span>💳</span> IPL
+                </button>
+                <button id="adminTabBtnDomisili" onclick="switchAdminTab('domisili')" class="py-4 px-3 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-semibold text-sm transition-all flex items-center gap-2">
+                    <span>📂</span> Domisili
+                </button>
+            </div>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 py-6">
-            <!-- Stats Cards -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div class="card p-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold" id="totalWarga">0</p>
-                            <p class="text-xs text-gray-500">Total Warga</p>
-                        </div>
+            <!-- TAB ADMIN 1: KELOLA PENGUMUMAN (DEFAULT) -->
+            <div id="adminSectionPengumuman" class="space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Form Tambah Pengumuman -->
+                    <div class="card p-5 lg:col-span-1 h-fit bg-white">
+                        <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
+                            <span>📝</span> Tambah Pengumuman/Kegiatan
+                        </h3>
+                        <form id="announcementForm" onsubmit="saveAnnouncement(event)">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1 text-gray-700">Judul Pengumuman <span class="text-red-500">*</span></label>
+                                    <input type="text" id="annTitle" class="form-input !py-2.5 !text-sm" placeholder="Tulis judul..." required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1 text-gray-700">Kategori <span class="text-red-500">*</span></label>
+                                    <select id="annType" class="form-input form-select !py-2.5 !text-sm" required>
+                                        <option value="Kegiatan">Kegiatan RT</option>
+                                        <option value="Himbauan">Himbauan / Sosialisasi</option>
+                                        <option value="Pengumuman">Pengumuman Penting</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1 text-gray-700">Isi Pengumuman <span class="text-red-500">*</span></label>
+                                    <textarea id="annContent" rows="4" class="form-input !py-2.5 !text-sm" placeholder="Tulis isi pengumuman..." required></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1 text-gray-700">Foto Kegiatan / Pendukung</label>
+                                    <input type="file" id="annImage" accept="image/*" class="form-input !py-2 !text-sm" onchange="previewImage(event, 'annPreview')">
+                                    <div class="mt-2 text-center">
+                                        <img id="annPreview" src="" class="hidden max-h-40 rounded-lg mx-auto border" alt="Pratinjau Foto">
+                                    </div>
+                                </div>
+                                <button type="submit" id="saveAnnBtn" class="btn-primary w-full !py-2.5 !text-sm flex items-center justify-center gap-2">
+                                    Simpan Info
+                                </button>
+                            </div>
+                        </form>
                     </div>
-                </div>
-                <div class="card p-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold" id="totalPemilik">0</p>
-                            <p class="text-xs text-gray-500">Pemilik</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="card p-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold" id="totalPenyewa">0</p>
-                            <p class="text-xs text-gray-500">Penyewa</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="card p-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold" id="totalRumahTerisi">0</p>
-                            <p class="text-xs text-gray-500">Rumah Terisi</p>
+
+                    <!-- Daftar Pengumuman -->
+                    <div class="card p-5 lg:col-span-2 bg-white">
+                        <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
+                            <span>📋</span> Daftar Pengumuman Aktif
+                        </h3>
+                        <div id="adminAnnouncementsList" class="space-y-4 max-h-[550px] overflow-y-auto pr-1">
+                            <!-- List loaded dynamically -->
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Data Warga Section -->
-            <div class="card overflow-hidden">
-                <div class="p-5 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <h2 class="font-bold text-lg">Data Warga Terdaftar</h2>
-                    <div class="flex gap-3 flex-wrap">
-                        <input type="text" id="searchInput" class="form-input !py-2 !text-sm" placeholder="Cari nama atau no rumah..." onkeyup="filterTable()">
-                        <button onclick="exportData()" class="btn-secondary whitespace-nowrap flex items-center gap-2 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                            </svg>
-                            Export
-                        </button>
+            <!-- TAB ADMIN 2: DATA WARGA -->
+            <div id="adminSectionWarga" class="hidden space-y-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="card p-4 bg-white">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold" id="totalWarga">0</p>
+                                <p class="text-xs text-gray-500">Total Warga</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card p-4 bg-white">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold" id="totalPemilik">0</p>
+                                <p class="text-xs text-gray-500">Pemilik</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card p-4 bg-white">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold" id="totalPenyewa">0</p>
+                                <p class="text-xs text-gray-500">Penyewa</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card p-4 bg-white">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold" id="totalRumahTerisi">0</p>
+                                <p class="text-xs text-gray-500">Rumah Terisi</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                
-                <!-- Desktop Table View -->
-                <div class="overflow-x-auto">
-                    <table class="data-table" id="dataTable">
-                        <thead>
-                            <tr><th>No</th><th>No Rumah</th><th>Nama</th><th>No WA</th><th>Status</th><th>Pasangan</th><th>Anak</th><th>Aksi</th></tr>
-                        </thead>
-                        <tbody id="tableBody"></tbody>
-                    </table>
+
+                <!-- Data Warga Section -->
+                <div class="card overflow-hidden bg-white">
+                    <div class="p-4 border-b flex items-center justify-between gap-4 flex-wrap sm:flex-nowrap">
+                        <h2 class="font-bold text-base md:text-lg text-gray-800">Daftar Warga</h2>
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                            <input type="text" id="searchInput" class="form-input !py-1.5 !px-3 !text-xs max-w-[160px] md:max-w-[240px]" placeholder="Cari nama / no rumah..." onkeyup="filterTable()">
+                            <button onclick="exportData()" class="btn-secondary whitespace-nowrap flex items-center gap-1.5 text-xs !py-1.5 !px-3 !border-teal-500 !text-teal-600 hover:bg-teal-50">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                                Export PDF
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Table View -->
+                    <div class="overflow-x-auto">
+                        <table class="data-table" id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>No Rumah</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>No WA</th>
+                                    <th>Status</th>
+                                    <th>Pasangan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Mobile Card View -->
+                    <div id="cardContainer" class="p-4 space-y-3"></div>
+
+                    <!-- Pagination Controls -->
+                    <div class="p-4 border-t flex items-center justify-between flex-wrap gap-3 bg-gray-50">
+                        <div class="text-sm text-gray-500" id="paginationInfo">
+                            Menampilkan 0 - 0 dari 0 data
+                        </div>
+                        <div class="flex gap-1.5 flex-wrap" id="paginationButtons">
+                            <!-- Numeric buttons rendered dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div id="emptyState" class="hidden p-12 text-center">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <p class="text-gray-500 font-medium">Belum ada data warga</p>
+                    </div>
                 </div>
-                
-                <!-- Mobile Card View -->
-                <div id="cardContainer" class="p-4 space-y-3"></div>
-                
-                <div id="emptyState" class="hidden p-12 text-center">
-                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
-                    <p class="text-gray-500 font-medium">Belum ada data warga</p>
+            </div>
+
+            <!-- TAB ADMIN 3: SETELAN IPL -->
+            <div id="adminSectionSetelan" class="hidden max-w-xl mx-auto">
+                <div class="card p-6 bg-white">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
+                        <span>⚙️</span> Konfigurasi Laporan IPL
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-6">
+                        Salin tautan sematan (Embed Link) dari **Google Sheets** atau **OneDrive Excel** ke kolom di bawah ini agar warga dapat melihat laporan IPL di halaman Beranda.
+                    </p>
+                    <form onsubmit="saveIPLConfig(event)">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1 text-gray-700">Link Laporan IPL (Embed URL)</label>
+                                <input type="url" id="iplEmbedUrlInput" class="form-input !py-2.5 !text-sm" placeholder="Contoh: https://docs.google.com/spreadsheets/d/e/.../pubhtml">
+                            </div>
+                            <div class="bg-teal-50 p-4 rounded-xl text-xs text-teal-800 leading-relaxed border border-teal-200">
+                                <strong>Tips Google Sheets:</strong> Buka File &rarr; Bagikan &rarr; Publikasikan ke Web &rarr; pilih Sematkan (Embed) &rarr; Salin bagian URL di dalam tanda kutip atribut <code>src</code>.
+                            </div>
+                            <button type="submit" class="btn-primary w-full !py-2.5 !text-sm">
+                                Simpan Setelan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB ADMIN 4: BERKAS DOMISILI -->
+            <div id="adminSectionDomisili" class="hidden space-y-6">
+                <div class="card overflow-hidden bg-white">
+                    <div class="p-5 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h2 class="font-bold text-lg text-gray-800">Pendataan Berkas Domisili</h2>
+                            <p class="text-xs text-gray-500">Mendata penyerahan fotokopi berkas domisili (KK/KTP) warga</p>
+                        </div>
+                        <input type="text" id="domisiliSearchInput" class="form-input !py-2 !text-sm max-w-xs" placeholder="Cari nama atau no rumah..." onkeyup="filterDomisiliTable()">
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>No Rumah</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>Status Berkas</th>
+                                    <th>Keterangan Domisili</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="domisiliTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="domisiliEmptyState" class="hidden p-12 text-center">
+                        <p class="text-gray-500 font-medium">Belum ada data warga</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -777,6 +1061,119 @@
                 <button onclick="closeDetailModal()" class="p-2 hover:bg-gray-100 rounded-lg">✕</button>
             </div>
             <div id="detailContent" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT WARGA -->
+    <div id="editModal" class="modal-overlay" onclick="closeEditModal(event)">
+        <div class="modal-content max-w-lg" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold">Edit Data Warga</h2>
+                <button onclick="closeEditModal()" class="p-2 hover:bg-gray-100 rounded-lg">✕</button>
+            </div>
+            <form id="editForm" onsubmit="handleEditSubmit(event)">
+                <input type="hidden" id="editWargaId">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nomor Rumah</label>
+                        <select id="editNomorRumah" class="form-input form-select" required></select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nama Lengkap</label>
+                        <input type="text" id="editNamaLengkap" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nomor WhatsApp</label>
+                        <input type="tel" id="editNoWa" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Status Kepemilikan</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="editStatusPemilik" name="editStatusKepemilikan" value="pemilik" onchange="toggleEditStatusFields()">
+                                <label for="editStatusPemilik" class="radio-label">Pemilik</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="editStatusSewa" name="editStatusKepemilikan" value="sewa" onchange="toggleEditStatusFields()">
+                                <label for="editStatusSewa" class="radio-label">Sewa</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="editSewaFields" class="hidden space-y-4 p-4 rounded-xl bg-amber-50 border border-amber-200">
+                        <p class="font-semibold text-xs text-amber-800">Data Pemilik Rumah</p>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Nama Pemilik</label>
+                            <input type="text" id="editNamaPemilik" class="form-input !py-2 !text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">No WA Pemilik</label>
+                            <input type="tel" id="editWaPemilik" class="form-input !py-2 !text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nama Pasangan</label>
+                        <input type="text" id="editNamaPasangan" class="form-input">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-sm font-semibold">Daftar Anak</label>
+                            <button type="button" onclick="addEditChild()" class="btn-secondary !py-1 !px-2.5 text-xs flex items-center gap-1">
+                                + Tambah
+                            </button>
+                        </div>
+                        <div id="editChildrenContainer" class="space-y-2"></div>
+                    </div>
+                </div>
+                <button type="submit" id="editSubmitBtn" class="btn-primary w-full mt-6 flex justify-center items-center gap-2">
+                    Simpan Perubahan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KELOLA BERKAS DOMISILI -->
+    <div id="domisiliModal" class="modal-overlay" onclick="closeDomisiliModal(event)">
+        <div class="modal-content max-w-lg" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold">Pendataan Berkas Domisili</h2>
+                <button onclick="closeDomisiliModal()" class="p-2 hover:bg-gray-100 rounded-lg">✕</button>
+            </div>
+            <form id="domisiliForm" onsubmit="saveDomisiliData(event)">
+                <input type="hidden" id="domisiliWargaId">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 p-3 bg-teal-50 rounded-xl border border-teal-200">
+                        <input type="checkbox" id="domisiliSudahKumpul" class="w-4 h-4 text-teal-600 rounded">
+                        <label for="domisiliSudahKumpul" class="text-sm font-semibold text-teal-900 cursor-pointer">Sudah Mengajukan/Menyerahkan Fotokopi Domisili</label>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Keterangan Domisili (Daerah Mana)</label>
+                        <input type="text" id="domisiliKeterangan" class="form-input" placeholder="Contoh: Pindahan dari Jakarta Selatan / Kontrak Kerja">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1 text-gray-700">Foto KTP Warga</label>
+                            <input type="file" id="domisiliKtpFile" accept="image/*" class="form-input !py-1.5 !text-xs" onchange="previewImage(event, 'domisiliKtpPreview')">
+                            <div class="mt-2 text-center">
+                                <img id="domisiliKtpPreview" src="" class="hidden max-h-32 rounded-lg mx-auto border" alt="KTP Preview">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1 text-gray-700">Foto Kartu Keluarga</label>
+                            <input type="file" id="domisiliKkFile" accept="image/*" class="form-input !py-1.5 !text-xs" onchange="previewImage(event, 'domisiliKkPreview')">
+                            <div class="mt-2 text-center">
+                                <img id="domisiliKkPreview" src="" class="hidden max-h-32 rounded-lg mx-auto border" alt="KK Preview">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" id="saveDomisiliBtn" class="btn-primary w-full mt-6 flex justify-center items-center gap-2">
+                    Simpan Berkas
+                </button>
+            </form>
         </div>
     </div>
 
